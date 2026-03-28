@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script>
+    // Redirect to the SPA with the path encoded in the query string
+    var repo = '/PingProgress';
+    var path = window.location.pathname.replace(repo, '') || '/';
+    window.location.replace(
+      window.location.origin + repo +
+      '/?redirect=' + encodeURIComponent(path + window.location.search) +
+      window.location.hash
+    );
+  </script>
+</head>
+<body></body>
+</html>
