@@ -5,6 +5,7 @@ import HomeView from './views/HomeView.vue'
 import ExercisesView from './views/ExercisesView.vue'
 import ExerciseDetailView from './views/ExerciseDetailView.vue'
 import ProgressView from './views/ProgressView.vue'
+import BodyMapView from './views/BodyMapView.vue'
 import './style.css'
 
 const router = createRouter({
@@ -14,6 +15,7 @@ const router = createRouter({
     { path: '/exercises', component: ExercisesView },
     { path: '/exercise/:id', component: ExerciseDetailView },
     { path: '/progress', component: ProgressView },
+    { path: '/kine', component: BodyMapView },
   ],
 })
 

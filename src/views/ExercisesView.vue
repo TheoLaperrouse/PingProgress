@@ -3,7 +3,6 @@
     <h1 class="text-4xl font-extrabold mb-2">Tous les exercices</h1>
     <p class="text-brand-muted mb-10">Filtre par catégorie et niveau pour cibler ton entraînement.</p>
 
-    <!-- Filtres -->
     <div class="flex flex-wrap gap-3 mb-6">
       <button
         v-for="cat in [{ id: null, label: 'Tous', icon: '🔥' }, ...categories]"
@@ -37,7 +36,6 @@
       </button>
     </div>
 
-    <!-- Résultats -->
     <div class="text-brand-muted text-sm mb-6">
       {{ filtered.length }} exercice{{ filtered.length > 1 ? 's' : '' }} trouvé{{ filtered.length > 1 ? 's' : '' }}
     </div>

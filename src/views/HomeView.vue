@@ -1,8 +1,6 @@
 <template>
   <div>
-    <!-- Hero -->
     <section class="relative overflow-hidden py-24 px-4">
-      <!-- Background glow -->
       <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-red opacity-5 rounded-full blur-3xl pointer-events-none" />
 
       <div class="max-w-5xl mx-auto text-center relative">
@@ -32,13 +30,11 @@
       </div>
     </section>
 
-    <!-- Stats rapides -->
     <section class="max-w-5xl mx-auto px-4 pb-16">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
         <StatCard v-for="stat in stats" :key="stat.label" v-bind="stat" />
       </div>
 
-      <!-- Catégories -->
       <h2 class="text-2xl font-bold mb-6">Explore par catégorie</h2>
       <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
         <router-link
@@ -54,7 +50,6 @@
       </div>
     </section>
 
-    <!-- Exercice du jour -->
     <section class="max-w-5xl mx-auto px-4 pb-24">
       <div class="card border-brand-red relative overflow-hidden">
         <div class="absolute top-0 right-0 w-64 h-64 bg-brand-red opacity-5 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
@@ -95,7 +90,6 @@ const countByCategory = (id) => exercises.filter(e => e.category === id).length
 const levelColor = (lvl) => levels.find(l => l.id === lvl)?.color ?? '#888'
 const levelLabel = (lvl) => levels.find(l => l.id === lvl)?.label ?? lvl
 
-// Exercice du jour : rotation selon le jour de l'année
 const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000)
 const dailyExercise = computed(() => exercises[dayOfYear % exercises.length])
 

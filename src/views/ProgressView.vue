@@ -3,7 +3,6 @@
     <h1 class="text-4xl font-extrabold mb-2">Ma progression</h1>
     <p class="text-brand-muted mb-10">Chaque exercice complété est un pas vers la victoire.</p>
 
-    <!-- Score global -->
     <div class="card mb-10 relative overflow-hidden">
       <div class="absolute inset-0 bg-gradient-to-br from-brand-red to-brand-orange opacity-5 pointer-events-none rounded-2xl" />
       <div class="flex flex-col md:flex-row md:items-center gap-8">
@@ -13,7 +12,6 @@
             <span class="text-6xl font-extrabold text-brand-light">{{ totalDone() }}</span>
             <span class="text-brand-muted text-xl pb-2">/ {{ total }} exercices</span>
           </div>
-          <!-- Barre de progression -->
           <div class="w-full bg-brand-surface rounded-full h-3 mb-2">
             <div
               class="h-3 rounded-full bg-gradient-brand transition-all duration-700"
@@ -33,7 +31,6 @@
       </div>
     </div>
 
-    <!-- Par catégorie -->
     <h2 class="text-2xl font-bold mb-6">Par catégorie</h2>
     <div class="grid md:grid-cols-2 gap-4 mb-12">
       <div v-for="cat in categories" :key="cat.id" class="card">
@@ -56,7 +53,6 @@
       </div>
     </div>
 
-    <!-- Liste des exercices faits -->
     <div v-if="doneExercises.length > 0">
       <h2 class="text-2xl font-bold mb-6">Exercices complétés</h2>
       <div class="space-y-3">
@@ -83,14 +79,12 @@
       </div>
     </div>
 
-    <!-- État vide -->
     <div v-if="totalDone() === 0" class="text-center py-20">
       <div class="text-6xl mb-4">🏓</div>
       <p class="text-brand-muted text-lg mb-6">Tu n'as encore complété aucun exercice.</p>
       <router-link to="/exercises" class="btn-primary inline-block">Commencer maintenant →</router-link>
     </div>
 
-    <!-- Reset -->
     <div v-if="totalDone() > 0" class="mt-12 text-center">
       <button
         @click="confirmReset"

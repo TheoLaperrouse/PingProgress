@@ -2,8 +2,6 @@ import { reactive } from 'vue'
 
 const YOUTUBE_API_BASE = 'https://www.googleapis.com/youtube/v3/search'
 
-// Cache module-level réactif — partagé entre toutes les instances (même pattern que useProgress)
-// Clé : exerciseId (number), valeur : { status, videos, error }
 const cache = reactive({})
 
 function initState(id) {
@@ -21,7 +19,6 @@ export function useYouTube() {
   async function fetchVideos(id, query, force = false) {
     initState(id)
 
-    // Idempotent : ne re-fetch pas sauf si force=true
     if (!force && (cache[id].status === 'loading' || cache[id].status === 'success')) return
 
     const apiKey = import.meta.env.VITE_YOUTUBE_API_KEY

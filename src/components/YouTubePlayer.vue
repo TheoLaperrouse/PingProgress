@@ -1,19 +1,16 @@
 <template>
   <div class="card mb-6">
-    <!-- Header -->
     <h2 class="text-xl font-bold mb-5 flex items-center gap-2">
       <span class="w-1 h-6 bg-brand-red rounded-full inline-block" />
       Voir en action
     </h2>
 
-    <!-- LOADING -->
     <template v-if="loading">
       <div class="w-full aspect-video rounded-xl bg-brand-surface animate-pulse mb-4" />
       <div class="h-4 bg-brand-surface rounded animate-pulse w-2/3 mb-2" />
       <div class="h-3 bg-brand-surface rounded animate-pulse w-1/3" />
     </template>
 
-    <!-- ERROR -->
     <template v-else-if="error">
       <div class="flex flex-col items-center justify-center py-10 text-center gap-4">
         <div class="text-4xl">📡</div>
@@ -26,7 +23,6 @@
       </div>
     </template>
 
-    <!-- EMPTY -->
     <template v-else-if="!loading && videos.length === 0">
       <div class="flex flex-col items-center justify-center py-10 text-center gap-3">
         <div class="text-4xl">🔍</div>
@@ -34,9 +30,7 @@
       </div>
     </template>
 
-    <!-- SUCCESS -->
     <template v-else>
-      <!-- Iframe principal 16:9 -->
       <div class="relative w-full aspect-video rounded-xl overflow-hidden mb-4 bg-black">
         <iframe
           :key="videos[selectedIndex].videoId"
@@ -47,13 +41,11 @@
         />
       </div>
 
-      <!-- Titre + chaîne -->
       <p class="text-brand-light font-semibold text-sm leading-snug mb-1 line-clamp-2">
         {{ videos[selectedIndex].title }}
       </p>
       <p class="text-brand-muted text-xs mb-4">{{ videos[selectedIndex].channelTitle }}</p>
 
-      <!-- Sélecteur thumbnails (si plus d'1 résultat) -->
       <div v-if="videos.length > 1" class="flex gap-3">
         <button
           v-for="(v, i) in videos"
@@ -103,7 +95,6 @@ defineEmits(['retry'])
 
 const selectedIndex = ref(0)
 
-// Reset la sélection quand on change d'exercice (nouvelles vidéos)
 watch(() => props.videos, () => {
   selectedIndex.value = 0
 })

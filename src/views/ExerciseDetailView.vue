@@ -1,11 +1,9 @@
 <template>
   <div class="max-w-3xl mx-auto px-4 py-12" v-if="exercise">
-    <!-- Retour -->
     <router-link to="/exercises" class="flex items-center gap-2 text-brand-muted hover:text-brand-light mb-8 transition-colors text-sm">
       ← Retour aux exercices
     </router-link>
 
-    <!-- Header -->
     <div class="card mb-6 relative overflow-hidden">
       <div class="absolute top-0 right-0 w-48 h-48 opacity-5 rounded-full -translate-y-1/4 translate-x-1/4 pointer-events-none"
            :style="{ backgroundColor: categoryColor }" />
@@ -27,7 +25,6 @@
       </div>
     </div>
 
-    <!-- Timer -->
     <div class="card mb-6 text-center">
       <p class="text-brand-muted text-sm mb-3 uppercase tracking-widest font-semibold">Chronomètre</p>
       <div class="text-6xl font-extrabold text-brand-light tabular-nums mb-6">
@@ -43,7 +40,6 @@
       </div>
     </div>
 
-    <!-- Instructions -->
     <div class="card mb-6">
       <h2 class="text-xl font-bold mb-5 flex items-center gap-2">
         <span class="w-1 h-6 bg-brand-red rounded-full inline-block" />
@@ -63,7 +59,6 @@
       </ol>
     </div>
 
-    <!-- Vidéos pros -->
     <YouTubePlayer
       :videos="youtubeState.videos"
       :loading="youtubeState.status === 'loading'"
@@ -71,7 +66,6 @@
       @retry="fetchVideos(exercise.id, exercise.youtubeQuery, true)"
     />
 
-    <!-- Tips + Objectif -->
     <div class="grid md:grid-cols-2 gap-4 mb-6">
       <div class="card border-l-4 border-brand-orange">
         <h3 class="font-bold text-brand-orange mb-2 flex items-center gap-2">💡 Conseil pro</h3>
@@ -83,7 +77,6 @@
       </div>
     </div>
 
-    <!-- Volume -->
     <div class="card mb-8 flex items-center gap-4">
       <div class="w-12 h-12 bg-brand-surface rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🔁</div>
       <div>
@@ -92,7 +85,6 @@
       </div>
     </div>
 
-    <!-- Marquer comme fait -->
     <button
       @click="toggleDone(exercise.id)"
       :class="[
@@ -133,7 +125,6 @@ const categoryColor = computed(() => categories.find(c => c.id === exercise.valu
 const levelColor = computed(() => levels.find(l => l.id === exercise.value?.level)?.color ?? '#888')
 const levelLabel = computed(() => levels.find(l => l.id === exercise.value?.level)?.label ?? '')
 
-// Déclenche le fetch dès que l'exercice est résolu (idempotent via cache)
 watchEffect(() => {
   if (exercise.value) {
     fetchVideos(exercise.value.id, exercise.value.youtubeQuery)
@@ -145,7 +136,6 @@ const youtubeState = computed(() => {
   return getState(exercise.value.id)
 })
 
-// Timer
 const elapsed = ref(0)
 const running = ref(false)
 let interval = null

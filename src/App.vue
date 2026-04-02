@@ -1,6 +1,5 @@
 <template>
   <div class="min-h-screen bg-brand-dark flex flex-col">
-    <!-- Navbar -->
     <nav class="sticky top-0 z-50 bg-brand-darker border-b border-brand-border">
       <div class="max-w-5xl mx-auto px-4 flex items-center justify-between h-16">
         <router-link to="/" class="flex items-center gap-2 group">
@@ -12,17 +11,16 @@
         <div class="flex items-center gap-1">
           <NavLink to="/" label="Accueil" />
           <NavLink to="/exercises" label="Exercices" />
+          <NavLink to="/kine" label="Kiné" />
           <NavLink to="/progress" label="Ma progression" />
         </div>
       </div>
     </nav>
 
-    <!-- Page -->
     <main class="flex-1">
       <router-view />
     </main>
 
-    <!-- Footer -->
     <footer class="border-t border-brand-border text-center text-brand-muted text-sm py-4">
       PingProgress — Progresser, c'est une décision.
     </footer>
